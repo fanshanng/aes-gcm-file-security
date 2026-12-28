@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "format_version": 1,
+  "protocol_reference": "docs/protocol-v1.md",
+  "note": "Synthetic public test vectors only; never contains real user secrets.",
+  "vectors": [
+    {
+      "id": "v1-vec-01-empty-profile1",
+      "description": "Empty 0-byte input under profile 1 (112-byte authenticated header + END)",
+      "kdf_profile_id": 1,
+      "password_synthetic": "synthetic-test-vector-alpha",
+      "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "nonce_prefix_hex": "a1a2a3a4a5a6a7a8",
+      "plaintext_len": 0,
+      "plaintext_hex": "",
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data_record_count": 0,
+      "ciphertext_len": 112,
+      "ciphertext_hex": "4147434d46494c4500010040000100010040000000000000000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1fa1a2a3a4a5a6a7a8ff000000000000000000001000000000a58ac3da65c8489628ccfe24534e3be4ae7644bc338227c5bb641c671dca8ada",
+      "ciphertext_sha256": "d91e95f970c3635d64ff16929894bed029f64302e252c1dea946f8d9fa7b7335"
+    },
+    {
+      "id": "v1-vec-02-one-byte-profile1",
+      "description": "1-byte input under profile 1",
+      "kdf_profile_id": 1,
+      "password_synthetic": "synthetic-test-vector-beta",
+      "salt_hex": "ffeeddccbbaa998877665544332211000f1e2d3c4b5a69788796a5b4c3d2e1f0",
+      "nonce_prefix_hex": "1122334455667788",
+      "plaintext_len": 1,
+      "plaintext_hex": "5a",
+      "plaintext_sha256": "bbeebd879e1dff6918546dc0c179fdde505f2a21591c9a9c96e36b054ec5af83",
+      "data_record_count": 1,
+      "ciphertext_len": 145,
+      "ciphertext_hex": "4147434d46494c4500010040000100010040000000000000ffeeddccbbaa998877665544332211000f1e2d3c4b5a69788796a5b4c3d2e1f0112233445566778801000000000000000000000100000000a170957a2ace9bac27da36113d766f6a23ff000000000000010000001000000000f993baf28bd8dfd4157d645e8f1fc5ac2093bd01241cd64a7e5aafab2e08c056",
+      "ciphertext_sha256": "06a8c33fc6853aff20ee2a60056e31a4d5de91aaf47bb56ded084a3f9febf90b"
+    },
+    {
+      "id": "v1-vec-03-utf8-feff-profile2",
+      "description": "128-byte structured payload with U+FEFF + CJK UTF-8 password under profile 2",
+      "kdf_profile_id": 2,
+      "password_synthetic": "﻿测试向量-口令-V1",
+      "salt_hex": "123456789abcdef0123456789abcdef0fedcba9876543210fedcba9876543210",
+      "nonce_prefix_hex": "0102030405060708",
+      "plaintext_len": 128,
+      "plaintext_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+      "plaintext_sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5",
+      "data_record_count": 1,
+      "ciphertext_len": 272,
+      "ciphertext_hex": "4147434d46494c4500010040000100020040000000000000123456789abcdef0123456789abcdef0fedcba9876543210fedcba98765432100102030405060708010000000000000000000080000000004076ecc546deec748449e067c4ff547316e1190ec5d7a5c22031d1c470baec024e4f2a77122c470946a95ad38cc7771f049c147f8d00fc57a5d54d53a0f7cb2cd727227476ce152f15702b30da43044d08d627877247c2b197c8b76c527b3b88db37d218bfcdc8ca7498971f39cb7300b336945a944540715b64ec40440cf3bdf8b2c3948bef088f708cd9836f6ff351ff000000000000010000001000000000eb80a657662fc78bd1ce12e796c3d51e9000b75e869650b0b00435480da8b38e",
+      "ciphertext_sha256": "1a7f7a9ede88b9f1e81157b338baf6a85069335fdcedb3970794987006401b54"
+    }
+  ]
+}
